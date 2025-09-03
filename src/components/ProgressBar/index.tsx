@@ -3,12 +3,7 @@ import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     height: 3,
-    borderRadius: 2,
     overflow: "visible",
     backgroundColor: "gray",
   },
@@ -24,9 +19,10 @@ const styles = StyleSheet.create({
 type ProgressBarProps = {
   progress: number;
   highlighted?: boolean;
+  visible: boolean;
 };
 
-const ProgressBar = ({ progress, highlighted }: ProgressBarProps) => {
+const ProgressBar = ({ progress, highlighted, visible }: ProgressBarProps) => {
   const fillerStyles: StyleProp<ViewStyle> = useMemo(() => [styles.filler, {
     backgroundColor: highlighted ? "red" : "white",
     width: `${progress}%`,
@@ -39,6 +35,10 @@ const ProgressBar = ({ progress, highlighted }: ProgressBarProps) => {
     height: highlighted ? 12 : 4,
     top: highlighted ? -5 : -0.5,
   }], [progress, highlighted]);
+
+  if (!visible) {
+    return null;
+  }
 
   return (
     <View style={styles.container}>

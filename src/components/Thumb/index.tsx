@@ -55,6 +55,7 @@ const Thumb = ({ overlayVisible }: ThumbProps) => {
       <Image
         source={require("../../assets/thumb.jpg")}
         style={styles.image}
+        resizeMode="cover"
       />
       <Animated.View
         pointerEvents={overlayVisible ? "auto" : "none"}

@@ -12,16 +12,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16
+    paddingHorizontal: 16
   },
   left: {
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 26,
   },
   right: {
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 26,
   }
 });

@@ -1,12 +1,12 @@
 import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import PlayerVertical from './layout/PlayerVertical';
+import PlayerScreen from './screens/PlayerScreen';
 
 function App() {
   return (
     <SafeAreaProvider>
-      <PlayerVertical />
+      <PlayerScreen />
     </SafeAreaProvider>
   );
 }

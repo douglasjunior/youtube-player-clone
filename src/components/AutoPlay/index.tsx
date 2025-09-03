@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Animated, Pressable, StyleSheet, View } from "react-native";
 
 type AutoPlayProps = {
-  autoPlay?: boolean;
+  autoPlay: boolean;
   onPress?: () => void;
 }
 
@@ -25,29 +25,38 @@ const styles = StyleSheet.create({
     marginTop: -3,
     height: 24,
     width: 24,
-    borderRadius: '50%'
+    borderRadius: '50%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   trackIcon: {
     tintColor: TRACK_TINT_COLOR,
-    width: 24,
-    height: 24
+    width: 18,
+    height: 18
   }
 });
 
+const START_POSITION = 0;
+const END_POSITION = 18;
+
+const getPosition = (autoPlay: boolean) => {
+  return autoPlay ? END_POSITION : START_POSITION;
+}
+
 const AutoPlay = ({ autoPlay, onPress }: AutoPlayProps) => {
-  const trackPosition = useRef(new Animated.Value(0));
+  const trackPosition = useRef(new Animated.Value(getPosition(autoPlay)));
   const backgroundColor = useRef(trackPosition.current.interpolate({
-    inputRange: [0, 18],
+    inputRange: [START_POSITION, END_POSITION],
     outputRange: [TRACK_BACKGROUND_COLOR, TRACK_TINT_COLOR]
   }));
   const tintColor = useRef(trackPosition.current.interpolate({
-    inputRange: [0, 18],
+    inputRange: [START_POSITION, END_POSITION],
     outputRange: [TRACK_TINT_COLOR, TRACK_BACKGROUND_COLOR]
   }));
 
   useEffect(() => {
     Animated.timing(trackPosition.current, {
-      toValue: autoPlay ? 0 : 18,
+      toValue: getPosition(autoPlay),
       duration: 150,
       useNativeDriver: true
     }).start();
@@ -78,7 +87,9 @@ const AutoPlay = ({ autoPlay, onPress }: AutoPlayProps) => {
       <View style={styles.background}>
         <Animated.View style={trackContainerStyles}>
           <Animated.Image
-            source={autoPlay ? require('../../assets/pause.png') : require('../../assets/play.png')}
+            source={autoPlay
+              ? require('../../assets/pause.png')
+              : require('../../assets/play.png')}
             style={trackIconStyles} />
         </Animated.View>
       </View>

@@ -1,9 +1,10 @@
 import { useMemo } from "react";
-import { Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 
 type FrameProps = {
   children: React.ReactNode;
   onOverlayPress: () => void;
+  height?: number;
 };
 
 const styles = StyleSheet.create({
@@ -13,15 +14,12 @@ const styles = StyleSheet.create({
   },
   pressable: {
     flex: 1,
-    justifyContent: 'space-between'
   },
 });
 
-const Frame = ({ children, onOverlayPress }: FrameProps) => {
-  const { width } = useWindowDimensions();
-  const height = (width * 9) / 16;
-
+const Frame = ({ children, onOverlayPress, height }: FrameProps) => {
   const containerStyles = useMemo(() => [styles.container, {
+    flex: typeof height === "number" ? 0 : 1,
     height,
   }], [height]);
 

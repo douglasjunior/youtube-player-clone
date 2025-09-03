@@ -4,17 +4,18 @@ import { Animated, StyleSheet } from "react-native";
 type HeaderProps = {
   children: React.ReactNode;
   visible?: boolean;
+  gap?: number;
 }
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-evenly'
+    justifyContent: 'center',
   },
 });
 
-const Controls = ({ children, visible }: HeaderProps) => {
+const Controls = ({ children, visible, gap }: HeaderProps) => {
   const headerOpacity = useRef(new Animated.Value(0));
 
   useEffect(() => {
@@ -27,7 +28,8 @@ const Controls = ({ children, visible }: HeaderProps) => {
 
   const controlsStyles = useMemo(() => ([styles.container, {
     opacity: headerOpacity.current,
-  }]), [headerOpacity]);
+    gap,
+  }]), [headerOpacity, gap]);
 
   return (
     <Animated.View
